@@ -1,5 +1,7 @@
 This document explains how to use pytaf for developing your Python application.
 
+Pytaf has been developed for TerraFusion data products. However, it can be used for any swath-like data. It accepts two pairs of source and target latitude and longitude and source value. It returns target values that are re-sampled that matches target latitude and longitude dimension. 
+
 # Load Package
 ```
 import pytaf
