@@ -2,4 +2,20 @@ Welcome to the pytaf wiki!
 
 # Installation
 
+## Anaconda
 If you do not already use a Python Distribution, we recommend [Anaconda](https://www.anaconda.com/distribution/) which supports most versions of Microsoft Windows, OSX/MacOS, and a variety of Linux Distributions.
+
+`$conda install --yes --file requirements.txt`
+`$pip install .`
+
+## System Python
+If your system has a Python but you don't have a super user privilege, we recommend [virtualenv](https://virtualenv.pypa.io/en/latest/userguide/) for installation.
+
+## Blue Waters
+pytaf was tested with Blue Waters. Blue Waters has a python module and you need to activate it first.
+
+`$module load bwpy`
+
+Blue Waters python provides virtualenv, too. 
+See [Blue Waters Python Guide](https://bluewaters.ncsa.illinois.edu/python) for details.
+ 
