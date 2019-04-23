@@ -1,6 +1,6 @@
 This document explains how to use pytaf for developing your Python application.
 
-Pytaf has been developed for TerraFusion data products. However, it can be used for any swath-like data. It accepts two pairs of source and target latitude and longitude and source value. It returns target values that are re-sampled to match target latitude and longitude dimension. 
+Pytaf has been developed for TerraFusion data products. However, it can be used for any swath-like data. It accepts two pairs of source latitude & longitude and target latitude & longitude. It also accepts source data value that matches source latitude & longitude dimensions. It returns target datavalues that are re-sampled to match target latitude & longitude dimension. 
 
 # Load Package
 
@@ -11,11 +11,19 @@ import pytaf
 
 # High Level Functions
 
-These high level functions accept both 1D and 2D latitude and longitude pairs. If 1D lat/lon are provided, they will be converted into 2D internally before they are sent to C functions.
+These high level functions accept both 1D and 2D latitude and longitude pairs. If 1D lat/lon are provided, they will be converted into 2D internally before they are sent to C functions. After processing is done by C functions, the function will return target value. If 1D lat/lon are used as target, the return target value will be 1D array. For 2D target lat/lon, 2D array will be returned.
 
 ## resample_n
 
-  This function picks the nearest neighbor pixel within the radius.
+  This function picks the nearest neighbor pixel within the radius. It requires 6 arguments.
+
+1. source latitude
+2. source longitude
+3. target latitude
+4. target longitude
+5. source data values
+6. radius
+  
 
 ## resample_s
 
