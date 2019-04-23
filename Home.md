@@ -7,10 +7,16 @@ If you do not already use a Python Distribution, we recommend [Anaconda](https:/
 
 ```
 $conda install --yes --file requirements.txt
-$pip install .`
+$pip install .
 ```
 ## System Python
 If your system has a Python but you don't have a super user privilege, we recommend [virtualenv](https://virtualenv.pypa.io/en/latest/userguide/) for installation.
+
+```
+$virtualenv venv
+$source venv/bin/activate
+$pip install -r requirements.txt && pip install .
+```
 
 ## Blue Waters
 pytaf was tested with Blue Waters. Blue Waters has a python module and you need to activate it first.
