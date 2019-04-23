@@ -29,6 +29,14 @@ These high level functions accept both 1D and 2D latitude and longitude pairs. I
 
   This function calculates weighted average value from neighboring pixels. If you re-sample data from high resolution (e.g., MISR) to low resolution (e.g., CERES), you must use this function.
 
+  This function requires the same 6 arguments that resample_n requires and 2 more.
+
+1. standard deviation
+2. number of pixels used
+ 
+   The additional arguments must be 2D array.
+
+
 # Low Level Functions
 
   The low level functions have 1-to-1 relationship with C functions.
