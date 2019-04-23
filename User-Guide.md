@@ -1,7 +1,7 @@
 - [User Guide](#User-Guide)
   * [Load Package](#load-package)
   * [High Level Functions](#high-level-functions)
-    * [resample_n](#resample-n) 
+    * [resample_n](#resample_n) 
 
 
 This document explains how to use pytaf for developing your Python application.
