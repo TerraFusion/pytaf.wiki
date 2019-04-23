@@ -27,6 +27,8 @@ Blue Waters python provides virtualenv, too.
 See [Blue Waters Python Guide](https://bluewaters.ncsa.illinois.edu/python) for details.
  
 ## Google Colab
+Add the following line to use pytaf on Google Colab.
 ```
 !pip install git+https://github.com/TerraFusion/pytaf.git
 ```
+See [pytaf.ipynb](https://nbviewer.jupyter.org/github/TerraFusion/pytaf/blob/master/pytaf.ipynb) for details.
