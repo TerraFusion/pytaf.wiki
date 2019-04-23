@@ -31,4 +31,4 @@ Add the following line to use pytaf on Google Colab.
 ```
 !pip install git+https://github.com/TerraFusion/pytaf.git
 ```
-See [pytaf.ipynb](https://nbviewer.jupyter.org/github/TerraFusion/pytaf/blob/master/pytaf.ipynb) for details.
+See [pytaf.ipynb](https://nbviewer.jupyter.org/github/TerraFusion/pytaf/blob/master/pytaf.ipynb) for demo.
