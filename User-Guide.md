@@ -34,7 +34,7 @@ These high level functions accept both 1D and 2D latitude and longitude pairs. I
 1. standard deviation
 2. number of pixels used
  
-   The additional arguments must be 2D array.
+The additional arguments must be numpy array and their shape should match source lat/lon variable's shape.
 
 
 # Low Level Functions
