@@ -5,9 +5,10 @@ Welcome to the pytaf wiki!
 ## Anaconda
 If you do not already use a Python Distribution, we recommend [Anaconda](https://www.anaconda.com/distribution/) which supports most versions of Microsoft Windows, OSX/MacOS, and a variety of Linux Distributions.
 
-`$conda install --yes --file requirements.txt`
-`$pip install .`
-
+```
+$conda install --yes --file requirements.txt
+$pip install .`
+```
 ## System Python
 If your system has a Python but you don't have a super user privilege, we recommend [virtualenv](https://virtualenv.pypa.io/en/latest/userguide/) for installation.
 
