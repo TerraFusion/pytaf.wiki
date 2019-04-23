@@ -26,3 +26,7 @@ pytaf was tested with Blue Waters. Blue Waters has a python module and you need 
 Blue Waters python provides virtualenv, too. 
 See [Blue Waters Python Guide](https://bluewaters.ncsa.illinois.edu/python) for details.
  
+## Google Colab
+```
+!pip install git+https://github.com/TerraFusion/pytaf.git
+```
