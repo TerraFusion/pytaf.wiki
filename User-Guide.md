@@ -2,7 +2,7 @@
   * [Load Package](#load-package)
   * [High Level Functions](#high-level-functions)
     * [resample_n](#resample_n) 
-
+    * [resample_s](#resample_s) 
 
 This document explains how to use pytaf for developing your Python application.
 
@@ -17,7 +17,9 @@ import pytaf
 
 # High Level Functions
 
-These high level functions accept both 1D and 2D latitude and longitude pairs. If 1D lat/lon are provided, they will be converted into 2D internally before they are sent to C functions. After processing is done by C functions, the function will return target value. If 1D lat/lon are used as target, the return target value will be 1D array. For 2D target lat/lon, 2D array will be returned.
+  These high level functions accept both 1D and 2D latitude and longitude pairs. If 1D lat/lon are provided, they will be converted into 2D internally before they are sent to C functions. After processing is done by C functions, the function will return target value. If 1D lat/lon are used as target, the return target value will be 1D array. For 2D target lat/lon, 2D array will be returned.
+
+  If 3 or more dimension variables are passed arguments, these functions will print error message and return None for target values. Please reshape high dimensional arrays before you run the functions.
 
 ## resample_n
 
@@ -40,9 +42,10 @@ These high level functions accept both 1D and 2D latitude and longitude pairs. I
 1. standard deviation
 2. number of pixels used
  
-The additional arguments must be numpy array and their shape should match source lat/lon variable's shape.
+The additional arguments must be numpy array and their shape should match source latitude/longitude variable's shape.
 
 
 # Low Level Functions
 
-  The low level functions have 1-to-1 relationship with C functions.
+  The low level functions have 1-to-1 relationship with C functions. They are called by high level functions. Users do not have to call these directly but advanced users may want to call them directly.
+
