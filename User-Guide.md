@@ -32,7 +32,7 @@ import pytaf
 5. source data values
 6. radius
   
-  The radius value (maxR) is used as follows in the C code (reproject.c):
+  The radius value (maxR) is used as follows in the [reproject.c](https://github.com/TerraFusion/pytaf/blob/master/reproject.c) code:
 ```
 	const double earthRadius = 6367444;
 	double maxradian = maxR / earthRadius;
