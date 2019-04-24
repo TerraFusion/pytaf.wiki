@@ -32,6 +32,17 @@ import pytaf
 5. source data values
 6. radius
   
+  The radius value (maxR) is used as follows in the C code (reproject.c):
+```
+	const double earthRadius = 6367444;
+	double maxradian = maxR / earthRadius;
+
+	double blockSizeRadian = maxradian;
+	if(maxR < 1000) {
+		blockSizeRadian = 1000 / earthRadius;
+	}
+```
+ In the above code, the unit of 6367444 is in meters.
 
 ## resample_s
 
