@@ -47,7 +47,7 @@ import pytaf
 
 ## resample_s
 
-  This function calculates weighted average value from neighboring pixels. If you re-sample data from high resolution (e.g., MISR) to low resolution (e.g., CERES), you must use this function.
+  This function calculates weighted average value from neighboring pixels that lie within the radius. If you re-sample data from high resolution (e.g., MISR) to low resolution (e.g., CERES), you must use this function.
 
   This function requires the same 6 arguments that resample_n requires and 2 more.
 
