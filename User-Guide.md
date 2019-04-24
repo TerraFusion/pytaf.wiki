@@ -2,7 +2,8 @@
   * [Load Package](#load-package)
   * [High Level Functions](#high-level-functions)
     * [resample_n](#resample_n) 
-    * [resample_s](#resample_s) 
+    * [resample_s](#resample_s)
+  * [Low Level Functions)(#low-level-functions)
 
 This document explains how to use pytaf for developing your Python application.
 
@@ -58,5 +59,14 @@ The additional arguments must be numpy array and their shape should match source
 
 # Low Level Functions
 
-  The low level functions have 1-to-1 relationship with C functions. They are called by high level functions. Users do not have to call these directly but advanced users may want to call them directly.
+  The low level functions have 1-to-1 relationship with C functions. They are called by high level functions. Users do not have to call these directly but advanced users may want to call them.
+
+## clip
+## find_nn
+## find_nn_block_index
+## interpolate_nn
+## interpolate_summary
+
+For example, calling resample_s() will call both find_nn_block_index() and interpolate_summary(). 
+See [pytaf.pyx](https://github.com/TerraFusion/pytaf/blob/master/pytaf.pyx) code to learn the relationship between these wrapper functions and C code.
 
