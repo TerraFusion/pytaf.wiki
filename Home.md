@@ -23,6 +23,10 @@ pytaf was tested with Blue Waters. Blue Waters has a python module and you need 
 
 `$module load bwpy`
 
+Since you will not have super user privilege on Blue Waters, you can build and test the package on the current working directory using the following command. 
+
+`$python setup.py build_ext --inplace`
+
 Blue Waters python provides virtualenv, too. 
 See [Blue Waters Python Guide](https://bluewaters.ncsa.illinois.edu/python) for details.
  
