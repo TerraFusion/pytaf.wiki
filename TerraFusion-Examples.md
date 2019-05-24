@@ -11,30 +11,30 @@ using the indices.
 5. Plot the interpolated data for comparison or save them as an HDF5 dataset.
 6. Alternatively, you may want to save the data in netcdf-4 or geotiff format.
 
-See [modis2ug.py](modis2ug.py) for the complete code.
+See [modis2ug.py](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/modis2ug.py) for the complete code.
 
 ## MISR to MODIS
 
-See [misr2modis.py](misr2modis.py) for the verification of pytaf against
+See [misr2modis.py](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/misr2modis.py) for the verification of pytaf against
 AF tool outputs.
 
 You can compare the results using the two plots:
 
-[AF Tool generated output](misr2modis.h5.py.s.png)
+[AF Tool generated output](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/misr2modis.h5.py.s.png)
 
-[pytaf generated output](misr2modis.h5.py.t.png)
+[pytaf generated output](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/misr2modis.h5.py.t.png)
 
 ## MISR to CERES
 
-See [misr2ceres.py](misr2ceres.py) to test 1-d target lat/lon handling.
+See [misr2ceres.py](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/misr2ceres.py) to test 1-d target lat/lon handling.
 
 You can check the MISR output plot.
 
-[pytaf generated output of AN Red Radiance](misr2ceres.h5.py.png)
+[pytaf generated output of AN Red Radiance](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/misr2ceres.h5.py.png)
 
 You can compare the above plot with CERES data plot from BF file.
 
-[BF plot for Solar Zenith Angle](TERRA_BF_L1B_O53557_20100112014327_F000_V001.h5.py.png)
+[BF plot for Solar Zenith Angle](https://github.com/TerraFusion/pytaf/blob/master/examples/AF/TERRA_BF_L1B_O53557_20100112014327_F000_V001.h5.py.png)
 
 ## Browse image generation tool
 
