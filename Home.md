@@ -10,13 +10,17 @@ $conda install --yes --file requirements.txt
 $pip install .
 ```
 ## System Python
-If your system has a Python but you don't have a super user privilege, we recommend [virtualenv](https://virtualenv.pypa.io/en/latest/userguide/) for installation.
+If your system has a Python but you don't have a super user privilege, we recommend [virtualenv](https://virtualenv.pypa.io/en/latest/userguide/) for installation. Be aware this approach may not work because of other packages installed at your system. 
 
 ```
 $virtualenv venv
 $source venv/bin/activate
 $pip install -r requirements.txt && pip install .
 ```
+## Build and test the package on the working directory 
+
+You can always build the package and then run your application on the current working directory.
+`$python setup.py build_ext --inplace`
 
 ## Blue Waters
 pytaf was tested with Blue Waters. Blue Waters has a python module and you need to activate it first.
@@ -30,6 +34,10 @@ Since you will not have super user privilege on Blue Waters, you can build and t
 Blue Waters python provides virtualenv, too. 
 See [Blue Waters Python Guide](https://bluewaters.ncsa.illinois.edu/python) for details.
  
+## Run with openMP
+The package also supports openMP. We have tested at Linux and Bluewater and the performance indeed gets improved.
+
+
 ## Google Colab
 Add the following line to use pytaf on Google Colab.
 ```
