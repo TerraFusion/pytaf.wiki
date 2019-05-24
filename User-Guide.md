@@ -7,7 +7,7 @@
 
 This document explains how to use pytaf for developing your Python application.
 
-Pytaf has been developed for TerraFusion data products. However, it can be used for any swath-like data. It accepts two pairs of source latitude & longitude and target latitude & longitude. It also accepts source data value that matches source latitude & longitude dimensions. It returns target datavalues that are re-sampled to match target latitude & longitude dimension. 
+Pytaf has been developed for TerraFusion data products. However, it is a general package that can be used to resample between any two pairs of geospatial arrays. The input arrays are: source latitude & longitude, target latitude & longitude and the source data.   It returns target data that are re-sampled to match the target latitude & longitude. 
 
 # Load Package
 
@@ -20,7 +20,7 @@ import pytaf
 
   These high level functions accept both 1D and 2D latitude and longitude pairs. If 1D lat/lon are provided, they will be converted into 2D internally before they are sent to C functions. After processing is done by C functions, the function will return target value. If 1D lat/lon are used as target, the return target value will be 1D array. For 2D target lat/lon, 2D array will be returned.
 
-  If 3 or more dimension variables are passed arguments, these functions will print error message and return None for target values. Please reshape high dimensional arrays before you run the functions.
+  If 3 or more dimension variables are passed arguments, these functions will print error message and return None for target values. 
 
 ## resample_n
 
@@ -30,42 +30,30 @@ import pytaf
 2. source longitude
 3. target latitude
 4. target longitude
-5. source data values
-6. radius
+5. source data 
+6. radius (maximum search radius in meters: distance which one wants to find the nearest neighbor within)
   
-  The radius value (maxR) is used as follows in the [reproject.c](https://github.com/TerraFusion/pytaf/blob/master/reproject.c) code:
-```
-	const double earthRadius = 6367444;
-	double maxradian = maxR / earthRadius;
-
-	double blockSizeRadian = maxradian;
-	if(maxR < 1000) {
-		blockSizeRadian = 1000 / earthRadius;
-	}
-```
- In the above code, the unit of 6367444 is in meters.
 
 ## resample_s
 
-  This function calculates weighted average value from neighboring pixels that lie within the radius. If you re-sample data from high resolution (e.g., MISR) to low resolution (e.g., CERES), you must use this function.
+  This function calculates the average value from the source pixels that lie within the radius. If you re-sample data from high resolution (e.g., MISR) to low resolution (e.g., CERES), you must use this function.
 
   This function requires the same 6 arguments that resample_n requires and 2 more.
 
 1. standard deviation
 2. number of pixels used
  
-The additional arguments must be numpy array and their shape should match source latitude/longitude variable's shape.
-
+The additional arguments must be numpy array and their shape should match target latitude/longitude variable's shape.
+One caveat is that the number of pixels this function includes to calculate the average value may be less than the total of number of pixels within the radius. In that case, a multiple iterations may be needed to achieve the accurate results.
 
 # Low Level Functions
 
   The low level functions have 1-to-1 relationship with C functions. They are called by high level functions. Users do not have to call these directly but advanced users may want to call them.
 
 1. clip
-2. find_nn
-3. find_nn_block_index
-4. interpolate_nn
-5. interpolate_summary
+2. find_nn_block_index
+3. interpolate_nn
+4. interpolate_summary
 
 For example, calling resample_s() will call both find_nn_block_index() and interpolate_summary(). 
 See [pytaf.pyx](https://github.com/TerraFusion/pytaf/blob/master/pytaf.pyx) code to learn the relationship between these wrapper functions and C code.
