@@ -36,7 +36,8 @@ See [Blue Waters Python Guide](https://bluewaters.ncsa.illinois.edu/python) for 
  
 ## Run with openMP
 The package also supports openMP. We have tested at Linux and Bluewater and the performance indeed gets improved.
-
+If the openMP is available, you can build the package that can take advantage of openMP with the following:
+`$python setup.py.omp build_ext --inplace`
 
 ## Google Colab
 Add the following line to use pytaf on Google Colab.
