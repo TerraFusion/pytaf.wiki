@@ -19,7 +19,7 @@ $pip install -r requirements.txt && pip install .
 ```
 ## Build and test the package on the working directory 
 
-You can always build the package and then run your application on the current working directory.
+You can always build the package and then run your application on the current working directory. Since this package depends on other packages that your system may not install. We find it is easy for users to install conda at the user environment and run the following command to build the package. 
 `$python setup.py build_ext --inplace`
 
 ## Blue Waters
