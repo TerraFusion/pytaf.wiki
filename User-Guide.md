@@ -31,7 +31,10 @@ import pytaf
 3. target latitude
 4. target longitude
 5. source data 
-6. radius (maximum search radius in meters: distance which one wants to find the nearest neighbor within)
+6. radius
+(Note: the radius is the maximum search radius in meters,
+ It is usually the distance which one wants to find the nearest neighbor within
+For Terra Advanced Fusion, this is the pixel resolution of the source instrument.)
   
 
 ## resample_s
@@ -41,6 +44,7 @@ import pytaf
   This function requires the same 6 arguments that resample_n requires and 2 more for output the following:
 1. standard deviation
 2. number of pixels used
+Also for the Terra advanced fusion, the radius is close to the resolution of the target instrument, which is generally the low resolution. 
  
 The additional arguments must be numpy array and their shape should match target latitude/longitude variable's shape. The number of pixels and the standard deviation of the data values will return after calling the resample_s function.
 One caveat is that the number of pixels this function includes to calculate the average value may be less than the total of number of pixels within the radius. In that case, a multiple iterations may be needed to achieve the accurate results.
